@@ -1,6 +1,7 @@
 local colors = {
   black = "#0f1419",
-  smokeWhite = "#e6e1cf",
+  -- 투명 배경 위 글자색: 밝은 테마에선 어둡게, 어두운 테마에선 밝게
+  smokeWhite = vim.o.background == "light" and "#2c363c" or "#e6e1cf",
   neutral = "NONE",
   gray = "#3e4b59",
   lavender = "#beb0e2",

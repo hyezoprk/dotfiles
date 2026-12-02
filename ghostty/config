@@ -1,6 +1,7 @@
-theme = 0x96f
+# theme = 0x96f
+theme = Ayu
 custom-shader = shaders/dither.glsl
-palette = 8=#0d2535
+# palette = 8=#0d2535
 # window-padding-x = 10
 window-padding-y = 10
 window-padding-balance = true
@@ -10,7 +11,7 @@ adjust-cell-height = 10
 adjust-cell-width = -2%
 
 font-size = 15
-background-opacity = .85
+background-opacity = .98
 
 # font-family = "Monoplex KR Nerd"
 # font-style = "Medium"

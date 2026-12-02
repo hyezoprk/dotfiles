@@ -1,45 +1,35 @@
+-- Ghostty `theme` 과 짝을 맞춘다: "light" ↔ Ayu Light, "dark" ↔ Ayu
+local mode = "dark"
+
 return {
   {
-    'sainnhe/sonokai',
+    "Shatur/neovim-ayu",
     lazy = false,
     priority = 1000,
     config = function()
-      -- Optionally configure and load the colorscheme
-      -- directly inside the plugin declaration.
-      vim.g.sonokai_enable_italic = true
-      vim.g.sonokai_transparent_background = 1
-      vim.g.sonokai_style = "andromeda"
-      vim.cmd.colorscheme('sonokai')
-      vim.cmd('highlight StatusLine guibg=NONE ctermbg=NONE')
-      vim.cmd('highlight StatusLineNC guibg=NONE ctermbg=NONE')
-      vim.cmd('highlight TabLineFill guibg=NONE ctermbg=NONE')
-      vim.cmd('highlight NormalFloat guibg=NONE ctermbg=NONE')
-      vim.cmd('highlight FloatBorder guibg=NONE ctermbg=NONE')
-      vim.cmd('highlight FloatTitle guibg=NONE ctermbg=NONE')
-      -- Atlantis 테마
-      -- 파란색
-      vim.cmd('highlight typescriptMember guifg=#6DCAE8')
-      vim.cmd('highlight typescriptClassKeyword guifg=#6DCAE8')
-      vim.cmd('highlight typescriptVariable guifg=#6DCAE8')
-      vim.cmd('highlight @lsp.typemod.class.declaration.typescript guifg=#6DCAE8')
-      -- 주황색
-      vim.cmd('highlight @lsp.mod.declaration.typescript guifg=#F89860')
-      -- 흰색
-      vim.cmd('highlight @lsp.type.property.typescript guifg=#E1E3E4')
-      vim.cmd('highlight typescriptIdentifierName guifg=#E1E3E4')
-      -- 초록색
-      vim.cmd('highlight @lsp.typemod.member.declaration.typescript guifg=#9ED06C')
-      vim.cmd('highlight @lsp.type.member.typescript guifg=#9ED06C')
-      -- 보라색
-      vim.cmd('highlight @lsp.typemod.variable.declaration.typescript guifg=#BB97EE')
-      -- 회색
-      vim.cmd('highlight typescriptDecorator guifg=#7E8294')
-
-      -- Snacks explorer: 점(.)으로 시작하는 파일 가시성
-      vim.api.nvim_set_hl(0, 'SnacksPickerPathHidden', { fg = '#a0a8b5' })
-
-      -- 셀렉션
-      vim.cmd('highlight Visual guibg=#534C44 guifg=NONE')
+      vim.o.background = mode
+      -- 배경은 Ghostty가 그리게 둔다 (투명)
+      local none = { bg = "NONE" }
+      require("ayu").setup({
+        mirage = false,
+        terminal = true,
+        overrides = {
+          Normal = none,
+          NormalNC = none,
+          SignColumn = none,
+          -- 기본 LineNr(guide_normal)는 배경과 거의 같아 안 보여서 gutter 계열 색으로 올린다
+          LineNr = { fg = mode == "light" and "#A0A6AC" or "#454B55", bg = "NONE" },
+          EndOfBuffer = none,
+          FoldColumn = none,
+          StatusLine = none,
+          StatusLineNC = none,
+          TabLineFill = none,
+          NormalFloat = none,
+          FloatBorder = none,
+          FloatTitle = none,
+        },
+      })
+      vim.cmd.colorscheme("ayu-" .. mode)
     end
   },
 
@@ -47,12 +37,6 @@ return {
     "HiPhish/rainbow-delimiters.nvim",
     event = "VeryLazy",
     config = function()
-      vim.cmd('highlight RainbowDelimiterBlue guifg=#6DCAE8')
-      vim.cmd('highlight RainbowDelimiterOrange guifg=#F89860')
-      vim.cmd('highlight RainbowDelimiterGreen guifg=#9ED06C')
-      vim.cmd('highlight RainbowDelimiterCyan guifg=#7E8294')
-      vim.cmd('highlight RainbowDelimiterYellow guifg=#EDC763')
-      vim.cmd('highlight RainbowDelimiterViolet guifg=#BB97EE')
       vim.g.rainbow_delimiters = {
         highlight = {
           'RainbowDelimiterYellow',
